@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>IDE風タイピング表示</title>
+<link href="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/themes/prism-tomorrow.css" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/components/prism-python.min.js"></script>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Consolas', monospace;
+    background-color: #1e1e1e;
+  }
+
+  #editorContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    height: 100%;
+  }
+
+  #editor {
+    width: 80%;
+    height: 150px;
+    background-color: #252526;
+    color: #d4d4d4;
+    border: 1px solid #333;
+    padding: 10px;
+    font-size: 16px;
+    font-family: 'Consolas', monospace;
+    margin-bottom: 20px;
+    resize: none;
+  }
+
+  button {
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    background-color: #0e639c;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #1177bb;
+  }
+
+  #output {
+    width: 100%;
+    height: 100%;
+    background-color: #1e1e1e;
+    color: #fff;
+    padding: 20px;
+    font-size: 16px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    display: none; /* 初期は非表示 */
+  }
+
+  pre {
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<div id="editorContainer">
+  <textarea id="editor" placeholder="ここにコードを入力してください"></textarea>
+  <button onclick="startTyping()">タイピング開始</button>
+</div>
+
+<pre id="output" class="language-python"><code></code></pre>
+
+<script>
+function startTyping() {
+  const code = document.getElementById('editor').value;
+  const output = document.getElementById('output').querySelector('code');
+  const editorContainer = document.getElementById('editorContainer');
+  // エディタ非表示、出力全画面表示
+  editorContainer.style.display = 'none';
+  const outputPre = document.getElementById('output');
+  outputPre.style.display = 'block';
+
+  output.textContent = '';
+  let i = 0;
+
+  function typeChar() {
+    if (i < code.length) {
+      output.textContent += code[i];
+      i++;
+      Prism.highlightElement(output); // ハイライト更新
+      outputPre.scrollTop = outputPre.scrollHeight; // スクロール追従
+      setTimeout(typeChar, Math.random() * 1 + 1);
+    }
+  }
+
+  typeChar();
+}
+</script>
+
+</body>
+</html>
